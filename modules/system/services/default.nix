@@ -1,7 +1,8 @@
+{ ... }:
 {
   imports = [
     ./docker.nix
-    ./greetd.nix
+    ./greeter.nix
     ./hyprland.nix
     ./portals.nix 
     ./steam.nix

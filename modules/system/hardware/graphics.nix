@@ -22,7 +22,7 @@
 
       (lib.mkIf (gpuVendor == "nvidia") (with pkgs; [
         vulkan-tools
-        glxinfo
+        mesa-demos
         cudatoolkit
       ]))
     ];
