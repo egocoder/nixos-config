@@ -1,3 +1,4 @@
+-- user.nix
 -- User tweaks — space for personal experiments
 -- Keep isolated to avoid polluting main behavior.
 

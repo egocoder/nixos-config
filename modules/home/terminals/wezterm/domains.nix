@@ -1,19 +1,17 @@
 { pkgs, ... }:
 ''
-  -- Set Zsh as the default shell for new tabs. The '-l' flag ensures
-  -- it starts as a login shell, loading the full environment.
-  config.default_prog = { "${pkgs.zsh}/bin/zsh", "-l" };
+  -- CORREÇÃO: 'nil' diz ao WezTerm para usar o shell de login padrão do sistema.
+  config.default_prog = nil;
 
-  -- Define a menu of shells for quick launching (e.g., with ALT+Enter).
-  -- Each entry is a simple module with a clear label and command.
+  -- Define um menu de shells para inicialização rápida (Nushell como principal).
   config.launch_menu = {
-    {
-      label = "Z Shell",
-      args = { "${pkgs.zsh}/bin/zsh", "-l" },
-    }, -- FIX: Added a comma to correctly separate table elements in the list.
     {
       label = "Nushell",
       args = { "${pkgs.nushell}/bin/nu" },
+    },
+    {
+      label = "Z Shell",
+      args = { "${pkgs.zsh}/bin/zsh", "-l" },
     },
   };
 ''

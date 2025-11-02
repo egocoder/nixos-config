@@ -1,3 +1,4 @@
+-- mouse.nix
 -- Mouse — clean and minimal
 config.mouse_bindings = {
   {

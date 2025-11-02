@@ -1,3 +1,4 @@
+-- keys.nix
 -- Key bindings — simple, memorable, consistent
 
 config.keys = {
