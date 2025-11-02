@@ -1,10 +1,12 @@
+{ userConfig, ... }:
+
 {
   programs.git = {
     enable = true;
     settings = {
       user = {
-        name = "egocoder";
-        email = "egocoderx@gmail.com";
+        name = userConfig.name;
+        email = userConfig.email;
       };
 
       # Core Behavior (was programs.git.extraConfig.core)
