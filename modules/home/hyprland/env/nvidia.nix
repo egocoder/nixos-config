@@ -1,5 +1,3 @@
-# --- NVIDIA Environment Variables ---
-# These settings are applied only when the GPU vendor is set to "nvidia".
 { lib, gpuVendor, ... }:
 lib.mkIf (gpuVendor == "nvidia") {
   home.sessionVariables = {

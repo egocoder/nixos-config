@@ -1,4 +1,3 @@
-# modules/home/hyprland/startup.nix
 { pkgs, config, ... }:
 
 {
@@ -9,17 +8,11 @@
   wayland.windowManager.hyprland.settings = {
     # List of commands to execute once on Hyprland startup
     exec-once = [
-      # Environment setup (often handled automatically, but explicit doesn't hurt)
+      # Environment setup
       "${pkgs.dbus}/bin/dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
-      # "${pkgs.systemd}/bin/systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP" # Systemd should pick this up automatically
 
-      # Polkit Agent (Essential for permissions, replace script with declarative option if possible)
-      # Recommend enabling services.polkitGnome.enable = true; in home.nix instead of a script.
-      # If using a custom script, ensure it's in $PATH or use absolute path.
-      # Example: "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1"
-
-      "${pkgs.swww}/bin/swww-daemon --format xrgb"
-      "${pkgs.swww}/bin/swww init"
+      # Wallpaper (O daemon do swww é iniciado pelo service.swww)
+      # Nós apenas setamos a imagem após ele iniciar.
       "sleep 1 && ${pkgs.swww}/bin/swww img ${config.home.homeDirectory}/Pictures/Wallpapers/wallpaper-01.png"
 
       # System Tray / Applets
@@ -29,22 +22,17 @@
       # Notification Daemon
       "${pkgs.swaynotificationcenter}/bin/swaync"
 
-      # Bar (Commented out as requested)
-      # "${pkgs.waybar}/bin/waybar"
-
-      # Clipboard Manager
-      "${pkgs.wl-clipboard}/bin/wl-paste --type text --watch ${pkgs.cliphist}/bin/cliphist store"
-      "${pkgs.wl-clipboard}/bin/wl-paste --type image --watch ${pkgs.cliphist}/bin/cliphist store"
-
       # Idle Daemon (for screen locking)
       "${pkgs.hypridle}/bin/hypridle"
 
-      # Add any other user-specific startup apps here
-      # "${pkgs.discord}/bin/discord"
+      # --- REMOVIDOS ---
+      # Os comandos abaixo são redundantes, pois já são gerenciados
+      # pelos módulos 'services.swww' e 'services.wl-clip-persist'.
+      #
+      # "${pkgs.swww}/bin/swww-daemon --format xrgb"
+      # "${pkgs.swww}/bin/swww init"
+      # "${pkgs.wl-clipboard}/bin/wl-paste --type text --watch ${pkgs.cliphist}/bin/cliphist store"
+      # "${pkgs.wl-clipboard}/bin/wl-paste --type image --watch ${pkgs.cliphist}/bin/cliphist store"
     ];
   };
-
-  # Recommendation: Manage Polkit Agent declaratively
-  # Add this to your main home.nix or a dedicated services module if preferred
-  # services.polkitGnome.enable = true;
 }

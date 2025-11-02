@@ -1,5 +1,4 @@
-# --- Core Environment Variables ---
-# Essential session variables for Wayland and toolkit integration.
+{ ... }:
 {
   home.sessionVariables = {
     GDK_BACKEND = "wayland,x11,*";
