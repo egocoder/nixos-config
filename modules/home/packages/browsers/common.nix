@@ -13,7 +13,7 @@
     bitwarden
     darkreader
     sponsorblock
-    tridactyl
+   # tridactyl
     return-youtube-dislikes
     search-by-image
     steam-database
