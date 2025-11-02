@@ -10,6 +10,6 @@
       helix
 
       vulkan-tools
-      glxinfo
+      mesa-demos
     ];
 }

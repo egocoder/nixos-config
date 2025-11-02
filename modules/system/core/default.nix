@@ -1,5 +1,7 @@
+{ ... }:
 {
   imports = [
+    ./initrd.nix
     ./kernel.nix
     ./locale.nix
     ./options.nix

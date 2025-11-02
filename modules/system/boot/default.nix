@@ -1,3 +1,4 @@
+{ ... }:
 {
   imports = [
     ./efi.nix   # EFI boot manager (for modern UEFI systems)
