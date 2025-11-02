@@ -1,11 +1,21 @@
+{ ... }:
+
 {
   imports = [
     ./aliases.nix
-    ./config.nix
-    ../starship # <-- Points to the new shared starship theme selector
+    ./configs.nix
+    ./env.nix
+    ./plugins.nix
   ];
 
-  programs.nushell = {
-    enable = true;
-  };
+  # Habilita o Nushell no Home Manager
+  programs.nushell.enable = true;
+
+  # --- Integrações Declarativas de Ferramentas ---
+  # (Movido do seu antigo zsh/default.nix)
+  #programs.fzf.enableNushellIntegration = true;
+  programs.zoxide.enableNushellIntegration = true;
+  programs.atuin.enableNushellIntegration = true;
+  programs.direnv.enableNushellIntegration = true;
+  programs.direnv.nix-direnv.enable = true;
 }

@@ -1,7 +1,8 @@
+{ ... }:
 {
   imports = [
-    #./nushell
-    ./zsh
+    ./nushell
+    #./zsh
     ./starship
   ];
 }
