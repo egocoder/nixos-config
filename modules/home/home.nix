@@ -1,5 +1,4 @@
 { config, pkgs, lib, username, stateVersion, ... }:
-
 {
   imports = [
     ./editors
@@ -12,6 +11,8 @@
     ./terminals
     ./stylix
     ./obsidian
+    ./media
+    ./media.nix
   ];
 
   config = {
