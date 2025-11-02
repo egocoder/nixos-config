@@ -1,55 +1,32 @@
-# --- Yazi Plugins ---
-# Simple, explicit, and typed. Each plugin is a clear feature.
-
+# modules/home/terminals/yazi/plugins.nix
+# Define `programs.yazi.plugins`
 { pkgs, ... }: {
+
   programs.yazi.plugins = with pkgs.yaziPlugins; {
-    # --- Core UX Enhancements ---
-    smart-enter = smart-enter;        # Unified enter/open behavior
-    smart-filter = smart-filter;      # Smarter file filtering
-    smart-paste = smart-paste;        # Context-aware paste
-    toggle-pane = toggle-pane;        # Pane visibility control
-    full-border = full-border;        # Fancy border style
+    # --- Essenciais / Qualidade de Vida ---
+    full-border = full-border; # Bordas mais bonitas
+    smart-enter = smart-enter; # Comportamento unificado para 'enter'
+    # auto-cd = auto-cd; # (Opcional) Muda o diretório do shell ao sair do Yazi
 
-    # --- Git & Dev Workflow ---
-    git = git;                        # Git status in file list
-    vcs-files = vcs-files;            # Highlight VCS-modified files
-    lazygit = lazygit;                # Launch LazyGit inside Yazi
-    gitui = gitui;                    # GitUI integration
-    projects = projects;              # Manage project sessions
+    # --- Pré-visualização ---
+    # glow = glow; # Preview de Markdown (útil para READMEs)
+    # rich-preview = rich-preview; # Usa 'rich' para previews mais coloridos (pode ser lento)
+    # bat = bat; # Usa 'bat' para syntax highlighting no preview (alternativa ao padrão)
+    lsar = lsar; # Preview de conteúdo de arquivos (zip, tar, etc.)
+    ouch = ouch; # Extração/Compressão e preview de arquivos (funciona com lsar)
 
-    # --- Preview & Metadata ---
-    rich-preview = rich-preview;      # Render previews with Rich
-    mediainfo = mediainfo;            # Media file info
-    lsar = lsar;                      # Archive preview
-    ouch = ouch;                      # Archive decompression preview
-    duckdb = duckdb;                  # Data file previews (CSV, etc.)
-    glow = glow;                      # Markdown preview
-    mime-ext = mime-ext;              # Faster MIME type detection
+    # --- Git / Desenvolvimento (Relevante para Rust) ---
+    git = git; # Mostra status do Git nos arquivos
+    lazygit = lazygit; # Integração com lazygit (TUI para Git)
+    # gitui = gitui; # Integração alternativa com gitui
+    vcs-files = vcs-files; # Destaca arquivos modificados pelo Git
 
-    # --- System Utilities ---
-    recycle-bin = recycle-bin;        # Safe file deletion
-    restore = restore;                # Undo deletions
-    sudo = sudo;                      # Run privileged operations
-    rsync = rsync;                    # File transfer utility
-    mount = mount;                    # Mount manager
-    wl-clipboard = wl-clipboard;      # Wayland clipboard support
-    time-travel = time-travel;        # BTRFS/ZFS snapshot navigation
-
-    # --- UI / Aesthetics ---
-    starship = starship;              # Starship prompt integration
-    yatline = yatline;                # Status-line customization
-    yatline-githead = yatline-githead;# Git info for status line
-    yatline-catppuccin = yatline-catppuccin; # Soothing pastel theme
-    nord = nord;                      # Nordic theme alternative
-    no-status = no-status;            # Minimalist UI option
-
-    # --- Navigation ---
-    relative-motions = relative-motions; # Vim-like motions
-    jump-to-char = jump-to-char;      # f<char> quick jump
-    bypass = bypass;                  # Skip single-subdir directories
-    diff = diff;                      # Inline file diff view
-    chmod = chmod;                    # Change file permissions
-    miller = miller;                  # Tabular data processing
-    piper = piper;                    # Pipe commands to preview
+    # --- Outros Úteis ---
+    # fzf = fzf; # Integração com fzf para busca
+    # zoxide = zoxide; # Integração com zoxide para navegação rápida
+    wl-clipboard = wl-clipboard; # Suporte a clipboard no Wayland
+    # x11-clipboard = x11-clipboard; # Suporte a clipboard no X11
+    # recycle-bin = recycle-bin; # Mover para lixeira em vez de deletar permanentemente
+    # sudo = sudo; # Executar comandos como root
   };
 }
