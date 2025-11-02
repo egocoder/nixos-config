@@ -7,7 +7,7 @@
 
   # Garante que os pacotes estejam instalados (embora já estejam no seu cli.nix)
   home.packages = [
-    pkgs.wl-clipboard
+    pkgs.wl-clipboard-rs
     pkgs.cliphist
   ];
 }
