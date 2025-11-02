@@ -10,10 +10,10 @@
     eza
     ffmpeg
     ffmpegthumbnailer
+    skim
     fzf
     git-graph
     grimblast
-    htop
     hyprpicker
     ntfs3g
     mediainfo
@@ -26,9 +26,9 @@
     udisks
     ueberzugpp
     unzip
+    fd
     w3m
-    wget
-    wl-clipboard
+    xh
     wtype
     yt-dlp
     zip
