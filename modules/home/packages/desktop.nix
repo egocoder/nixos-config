@@ -10,6 +10,7 @@
     vscode
     direnv
     imv
+    libreoffice-still
     mpv
     obs-studio
     obsidian
