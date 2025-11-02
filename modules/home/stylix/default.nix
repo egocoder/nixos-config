@@ -11,7 +11,7 @@ in
     enable = true;
     base16Scheme = ./weaver-void.yaml;
 
-    image = ../../../assets/wallpapers/wallpaper-00.png;
+    image = null;
 
     # --- Typography ---
     # The font stack is now sourced directly from the shared library.
@@ -24,9 +24,9 @@ in
       qt.enable = true;
       helix.enable = true;
       hyprland.enable = true;
-      #hyprpaper.enable = false;
+      hyprpaper.enable = false;
       hyprlock.enable = true;
-      starship.enable = false;
+      #starship.enable = false;
       waybar.enable = true;
       wezterm.enable = true;
       wofi.enable = true;
@@ -35,7 +35,7 @@ in
         profileNames = [ "default" ];
       };
       librewolf = {
-        enable = true;
+        enable = false;
         profileNames = [ "default" ];
       };
     };
