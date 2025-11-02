@@ -1,4 +1,5 @@
-# modules/home/hyprland/animations/base.nix
+{ ... }:
+
 {
   # Simple modules. Clear meanings. Growth without chaos.
   # Defines the default motion style for the Hyprland desktop.

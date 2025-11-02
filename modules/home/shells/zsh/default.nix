@@ -1,4 +1,5 @@
-# modules/home/shells/zsh/default.nix
+{ ... }:
+
 {
   imports = [
     ./aliases.nix

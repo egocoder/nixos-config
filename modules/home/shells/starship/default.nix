@@ -1,4 +1,4 @@
-{ lib, ... }: # <--- Verifique se esta linha está aqui
+{ lib, ... }:
 
 {
   imports = [
@@ -7,6 +7,7 @@
 
   programs.starship = {
     enable = true;
-    enableZshIntegration = true;
+   #enableZshIntegration = true;
+    enableNushellIntegration = true;
   };
 }
