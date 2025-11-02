@@ -32,16 +32,19 @@
         }
       ];
 
+      getSpecialArgs = { inputs, stateVersion, config }: {
+        inherit inputs stateVersion;
+        inherit (config) hostname username gpuVendor;
+        userConfig = config.user;
+      };
+
     in
     {
       # --- NixOS System Configuration (Integrated Home Manager) ---
       # To build this: `sudo nixos-rebuild switch --flake .#loom`
       nixosConfigurations.loom = nixpkgs.lib.nixosSystem {
         inherit system;
-        specialArgs = {
-          inherit inputs stateVersion;
-          inherit (config) hostname username gpuVendor;
-        };
+        specialArgs = getSpecialArgs { inherit inputs stateVersion config; };
         modules = [
           ./modules/system/system.nix
           ./hosts/${config.hostname}/configuration.nix
@@ -55,10 +58,7 @@
             home-manager.backupFileExtension = "backup";
             home-manager.useGlobalPkgs = false;
             home-manager.useUserPackages = true;
-            home-manager.extraSpecialArgs = {
-              inherit inputs stateVersion;
-              inherit (config) username gpuVendor;
-            };
+            home-manager.extraSpecialArgs = getSpecialArgs { inherit inputs stateVersion config; };
             home-manager.users.${config.username} = {
               # Reuse the shared home configuration.
               imports = homeManagerModules;
@@ -79,10 +79,7 @@
       # To build this: `home-manager switch --flake .#weaver`
       homeConfigurations.weaver = home-manager.lib.homeManagerConfiguration {
         pkgs = nixpkgs.legacyPackages.${system};
-        extraSpecialArgs = {
-          inherit inputs stateVersion;
-          inherit (config) username gpuVendor;
-        };
+        extraSpecialArgs = getSpecialArgs { inherit inputs stateVersion config; };
         # Reuse the same shared home configuration.
         modules = homeManagerModules;
       };
