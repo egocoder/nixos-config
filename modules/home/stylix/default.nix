@@ -12,7 +12,7 @@ in
 
     image = null;
 
-   # opacity.terminal = 0.95;
+    opacity.terminal = 0.95;
 
     # --- Typography ---
     fonts = typography.stack // {
