@@ -3,4 +3,4 @@ result*
 *.swp
 *.zip
 
-config.nix
+./config.nix

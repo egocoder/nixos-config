@@ -7,6 +7,7 @@ let
     ./screenshot.nix
     ./workspace.nix # <-- Importante que esteja ativo!
     ./user.nix
+    ./gaps.nix
   ];
   getBinds = bindType:
     lib.concatMap (path: (import path).${bindType} or []) bindModules;

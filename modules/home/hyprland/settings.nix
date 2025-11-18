@@ -1,33 +1,27 @@
 { ... }:
 {
   wayland.windowManager.hyprland.settings = {
-    # --- Variables ---
     "$mainMod" = "SUPER";
     "$term" = "wezterm";
     "$files" = "$term -e sh -c 'yazi'";
     "$menu" = "sh -c 'wofi --show drun'";
     "$editor" = "$term -e sh -c 'hx'";
 
-    # --- General ---
-    # Defines the core layout and spacing.
     general = {
       layout = "dwindle";
-      gaps_in = 5;
-      gaps_out = 10;
-      border_size = 2;
+      gaps_in = 6;
+      gaps_out = 6;
+      border_size = 1;
       resize_on_border = true;
     };
 
-    # --- Decoration ---
-    # Manages window appearance like opacity and blur.
-    # Colors are handled by `colors.nix`.
     decoration = {
       active_opacity = 1.0;
-      inactive_opacity = 0.9;
+      inactive_opacity = 1.0;
       fullscreen_opacity = 1.0;
-      rounding = 8; # A moderate rounding for a softer look.
+      rounding = 0;
       blur = {
-        enabled = true;
+        enabled = false;
         size = 6;
         passes = 3;
         new_optimizations = true;
@@ -35,19 +29,17 @@
       };
 
       shadow = {
-        enabled = true;
+        enabled = false;
         range = 12;
         render_power = 3;
         offset = "0 2";
       };
 
 
-      dim_inactive = true;
+      dim_inactive = false;
       dim_strength = 0.1;
     };
 
-    # --- Layouts ---
-    # Fine-tunes the behavior of specific layouts.
     dwindle = {
       pseudotile = true;
       preserve_split = true;
@@ -60,8 +52,6 @@
       mfact = 0.5;
     };
 
-    # --- Input ---
-    # Configures keyboard, mouse, and touchpad behavior.
     input = {
       kb_layout = "br";
       kb_variant = "abnt2";
@@ -77,19 +67,15 @@
       sensitivity = 0;
     };
 
-    # --- Gestures ---
-    # Defines touchpad swipe behaviors.
     gestures = {
       workspace_swipe_distance = 300;
       workspace_swipe_invert = true;
       workspace_swipe_create_new = true;
     };
     gesture = [
-      "3, horizontal, workspace" # Three-finger horizontal swipe changes workspace.
+      "3, horizontal, workspace"
     ];
 
-    # --- Miscellaneous ---
-    # Various system and behavior tweaks.
     misc = {
       disable_hyprland_logo = true;
       disable_splash_rendering = true;
@@ -98,15 +84,11 @@
       swallow_regex = "^(wezterm|alacritty)$";
     };
 
-    # --- Binds Behavior ---
-    # Controls how keybinds for workspaces function.
     binds = {
       workspace_back_and_forth = true;
       allow_workspace_cycles = true;
     };
 
-    # --- XWayland ---
-    # Ensures compatibility for X11 applications.
     xwayland.force_zero_scaling = true;
   };
 }

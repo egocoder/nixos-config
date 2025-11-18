@@ -2,6 +2,6 @@
 {
   imports = [
     ./clipboard.nix
-    ./graphical.nix
+    #./graphical.nix
   ];
 }

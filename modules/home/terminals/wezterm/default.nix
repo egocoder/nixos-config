@@ -1,45 +1,70 @@
-# modules/home/terminals/wezterm/default.nix
-{ lib, pkgs, ... }:
+{ lib, pkgs, config, ... } @ args:
 
 let
-  # "Crescimento sem caos":
-  # Lista clara de todos os módulos Lua para montar.
-  # Fácil de adicionar, remover ou reordenar partes.
-  luaModuleFiles = [
-    ./core.nix
-    ./ui.nix
-    ./keys.nix
-    ./mouse.nix
-    ./user.nix
-  ];
-
-  # Módulos que são funções Nix e precisam ser importados
-  luaDomains = (import ./domains.nix { inherit pkgs; });
-
-  # Concatena os arquivos estáticos
-  staticLua = lib.concatMapStringsSep "\n\n" builtins.readFile luaModuleFiles;
+  luaUtils = (import ./utils.nix) args;
+  luaCore = (import ./core.nix) args;
+  luaUi = (import ./ui.nix) args;
+  luaKeys = (import ./keys.nix) args;
+  luaMouse = (import ./mouse.nix) args;
+  luaEvents = (import ./events.nix) args;
 in
 {
-  # "Módulo Simples":
-  # Este módulo habilita o WezTerm e anexa a configuração
-  # extra, que será combinada com a config do Stylix.
-  programs.wezterm = {
-    enable = true;
+  options.weztermPlugins = lib.mkOption {
+    type = lib.types.attrs;
+    default = {};
+    description = "Paths para plugins do WezTerm baixados declarativamente.";
+  };
 
-    # "Significado Claro":
-    # O extraConfig contém APENAS as regras de comportamento,
-    # não o tema. O tema vem do Stylix.
-    extraConfig = ''
-      -- === Início das Configurações Extras (Nix) ===
-      -- Filosofia: Módulos simples de comportamento.
-      -- O tema é injetado separadamente pelo Stylix.
-      local wezterm = require("wezterm")
-      local act = wezterm.action
+  imports = [ ./plugins.nix ];
 
-      ${staticLua}
+  config = {
+    programs.wezterm = {
+      enable = true;
+      package = pkgs.wezterm;
 
-      ${luaDomains}
-      -- === Fim das Configurações Extras (Nix) ===
-    '';
+      extraConfig = ''
+        local wezterm = require("wezterm")
+        local mux = wezterm.mux
+        local act = wezterm.action
+
+        local config = {}
+        if wezterm.config_builder then
+          config = wezterm.config_builder()
+        end
+
+        local types = {}
+        local funcs = {}
+
+        local os_string = wezterm.target_triple:lower()
+        local myos = ""
+        if os_string:find("windows") then
+          myos = "win"
+        else
+          if os_string:find("darwin") then
+            myos = "mac"
+          else
+            myos = "linux"
+          end
+        end
+
+        local is_nix = os.getenv("IN_NIX_SHELL")
+        local nix = false
+        if is_nix == "true" then
+          nix = true
+        end
+
+        ISNIX = nix
+        MYOS = myos
+
+        ${luaUtils}
+        ${luaCore}
+        ${luaUi}
+        ${luaKeys}
+        ${luaMouse}
+        ${luaEvents}
+
+        return config
+      '';
+    };
   };
 }

@@ -8,6 +8,8 @@
     ./rules
     ./startup.nix
     #./devices.nix
+    ./scripts
+    ./monitors.nix
   ];
 
   wayland.windowManager.hyprland = {

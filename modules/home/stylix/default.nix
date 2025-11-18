@@ -1,7 +1,6 @@
 { pkgs, ... }:
 
 let
-  # Import the font data from the shared library file.
   typography = import ../../lib/typography.nix { inherit pkgs; };
 in
 {
@@ -13,10 +12,16 @@ in
 
     image = null;
 
+   # opacity.terminal = 0.95;
+
     # --- Typography ---
-    # The font stack is now sourced directly from the shared library.
-    # The meaning is clear: Stylix uses the system's chosen font definitions.
-    fonts = typography.stack;
+    fonts = typography.stack // {
+      sizes = {
+        applications = 12;
+        desktop = 12;
+        terminal = 12;
+      };
+    };
 
     # --- Application Targets ---
     targets = {
@@ -24,12 +29,7 @@ in
       qt.enable = true;
       helix.enable = true;
       hyprland.enable = true;
-      hyprpaper.enable = false;
-      hyprlock.enable = true;
-      #starship.enable = false;
-      waybar.enable = true;
-      wezterm.enable = true;
-      wofi.enable = true;
+      wezterm.enable = false;
       firefox = {
         enable = true;
         profileNames = [ "default" ];

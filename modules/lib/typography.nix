@@ -3,32 +3,47 @@
 let
   fontStack = {
     monospace = {
-      name = "Terminess Nerd Font Mono";
-      package = pkgs.nerd-fonts.terminess-ttf;
+      name = "JetBrainsMono Nerd Font Mono";
+      package = pkgs.nerd-fonts.jetbrains-mono;
     };
     sansSerif = {
-      name = "Terminess Nerd Font Mono";
-      package = pkgs.nerd-fonts.inconsolata;
+      name = "JetBrainsMono Nerd Font Mono";
+      package = pkgs.nerd-fonts.jetbrains-mono;
     };
     serif = {
-      name = "JetBrainsMonoNL Nerd Font Mono";
-      package = pkgs.fira-code;
+      name = "JetBrainsMono Nerd Font Mono";
+      package = pkgs.nerd-fonts.jetbrains-mono;
     };
   };
 
   extraFonts = with pkgs; [
-    miracode
-    monocraft
+    material-design-icons
+    noto-fonts-color-emoji
+    noto-fonts-color-emoji
+    maple-mono.NF
+    monaspace
+    victor-mono
     nerd-fonts.hack
-    nerd-fonts.inconsolata
+    nerd-fonts.monaspace
+    roboto
+    cascadia-code
     nerd-fonts.jetbrains-mono
-    nerd-fonts.terminess-ttf
+    nerd-fonts.fira-code
+    monocraft
+    iosevka
+    miracode
     nerd-fonts.gohufont
+    nerd-fonts.inconsolata
+    nerd-fonts.iosevka
+    nerd-fonts.iosevka-term-slab
     nerd-fonts.symbols-only
+    nerd-fonts.terminess-ttf
+    nerd-fonts.victor-mono
+    nerd-fonts.iosevka-term
+    noto-fonts-emoji-blob-bin
   ];
 
 in
-
 {
   stack = fontStack;
   packages = [

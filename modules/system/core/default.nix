@@ -1,6 +1,7 @@
 { ... }:
 {
   imports = [
+    ./appimage.nix
     ./initrd.nix
     ./kernel.nix
     ./locale.nix

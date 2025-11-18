@@ -1,6 +1,7 @@
 { config, pkgs, lib, username, stateVersion, ... }:
 {
   imports = [
+    ./bars
     ./editors
     ./git
     ./hyprland
@@ -10,7 +11,7 @@
     ./shells
     ./terminals
     ./stylix
-    ./obsidian
+   # ./obsidian
     ./media
     ./media.nix
   ];
